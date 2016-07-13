@@ -10,14 +10,16 @@
   + id :: 当前操作的内容的id
   + type :: 当前操作的内容的种类，新闻、体育等
   + status :: 当前操作的内容的状态，添加、删除、投放中等
-   
+
   *type* *status* 具体的字典由前端具体业务进行设置。
-  
+
 ** 列表获取接口
    URI: http://ip:port/content/*/{type}/{status}/{size}/
+
    METHOD: *GET*
+
    FORMAT: *JSON*
-   
+
 *** 请求参数说明
     #+CAPTION: 请求参数
     | 字段   | 说明           |
@@ -27,6 +29,7 @@
     | size   | 请求的内容列表数量      |
 
 *** 响应结构体结构体
+
     List<Content> Content具体的字段如下：
     #+CAPTION: 响应结构体
     | 字段        | 说明             |
@@ -34,10 +37,12 @@
     | id          | 文章的ID         |
     | title       | 文章的题目       |
     | create_time | 文章的创建时间戳 |
-    
-** 文章获取接口    
+
+** 文章获取接口
    URI: http://ip:port/content/{id}/
+
    METHOD：*GET*
+
    FORMAT: *JSON*
 
 *** 请求参数说明
@@ -60,9 +65,11 @@
 
 ** 文章添加接口
    URI: http://ip:port/content/
+
    METHOD: *POST*
+
    FORMAT: *JSON*
-   
+
 *** 请求结构体
     #+CAPTION: 请求结构体
     | 字段    | 说明       |
@@ -77,9 +84,11 @@
 
 ** 文章更新接口
    URI: http://ip:port/content/{id}/*/{status}/
+
    METHOD: *PUT*
+
    FORMAT: *JSON*
-   
+
 *** 请求参数说明
     #+CAPTION: 请求参数说明
     | 字段   | 说明           |
@@ -92,6 +101,7 @@
 
 ** 文章删除接口
    URI: http://ip:port/content/{id}/
+
    METHOD: *DELETE*
 
 *** 请求参数说明
@@ -105,4 +115,3 @@
 
 * 说明
   具体接口，会在实际对接中进行一些修改！
-  
