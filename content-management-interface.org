@@ -10,16 +10,16 @@
   + id :: 当前操作的内容的id
   + type :: 当前操作的内容的种类，新闻、体育等
   + status :: 当前操作的内容的状态，添加、删除、投放中等
-
+   
   *type* *status* 具体的字典由前端具体业务进行设置。
-
+  
 ** 列表获取接口
    URI: http://ip:port/content/*/{type}/{status}/{size}/
-
+   
    METHOD: *GET*
-
+   
    FORMAT: *JSON*
-
+   
 *** 请求参数说明
     #+CAPTION: 请求参数
     | 字段   | 说明           |
@@ -29,7 +29,7 @@
     | size   | 请求的内容列表数量      |
 
 *** 响应结构体结构体
-
+    
     List<Content> Content具体的字段如下：
     #+CAPTION: 响应结构体
     | 字段        | 说明             |
@@ -37,12 +37,12 @@
     | id          | 文章的ID         |
     | title       | 文章的题目       |
     | create_time | 文章的创建时间戳 |
-
-** 文章获取接口
+    
+** 文章获取接口    
    URI: http://ip:port/content/{id}/
-
+   
    METHOD：*GET*
-
+   
    FORMAT: *JSON*
 
 *** 请求参数说明
@@ -65,11 +65,11 @@
 
 ** 文章添加接口
    URI: http://ip:port/content/
-
+   
    METHOD: *POST*
-
+   
    FORMAT: *JSON*
-
+   
 *** 请求结构体
     #+CAPTION: 请求结构体
     | 字段    | 说明       |
@@ -83,25 +83,29 @@
     NULL
 
 ** 文章更新接口
-   URI: http://ip:port/content/{id}/*/{status}/
-
+   URI: http://ip:port/content/{id}/
+   
    METHOD: *PUT*
-
+   
    FORMAT: *JSON*
-
+   
+   其中 id 为文章id
 *** 请求参数说明
     #+CAPTION: 请求参数说明
-    | 字段   | 说明           |
-    |--------+----------------|
-    | id     | 文章的ID       |
-    | status | 文章更新的状态 |
+    | 字段      | 说明           |
+    |-----------+----------------|
+    | status    | 文章更新的状态 |
+    | title     | 文章的标题     |
+    | content   | 文章的内容     |
+    | type      | 文章类型       |
+    | meta_info | 文章的元信息   |
 
 *** 响应结构体
     NULL
 
 ** 文章删除接口
    URI: http://ip:port/content/{id}/
-
+   
    METHOD: *DELETE*
 
 *** 请求参数说明
@@ -113,5 +117,25 @@
 *** 响应结构体
     NULL
 
+** 文章推荐接口
+   URI：http://ip:port/content/rec/{id}/{type}/{status}/{size}/
+   
+   METHOD: *GET*
+
+   其中：
+   id 为当前推荐文章的id，status 为要推荐文章的状态，type 为要推荐文章
+   的类型，size 为要推荐结果的数量。
+   
+** 上/下一篇文章
+    URI: http://ip:port/content/prev/{id}/{type}/{status}/
+    
+    URI: http://ip:port/content/next/{id}/{type}/{status}/
+
+    METHOD: *GET*
+
+    其中：
+    id 为当前文章id，type为下一篇的类型，status为下一遍的状态
+    
 * 说明
   具体接口，会在实际对接中进行一些修改！
+  
